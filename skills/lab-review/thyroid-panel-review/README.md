@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Author** | Meelio Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
+| **Author** | Ena Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
 | **Category** | Lab review |
 | **Version** | 1.1.0 |
-| **Works in** | Meelio · Claude · ChatGPT |
+| **Works in** | Ena · Claude · ChatGPT |
 
 Full thyroid assessment with functional ranges alongside the lab's intervals: TSH, free T4, free T3, reverse T3, and antibodies read as patterns (primary vs central vs conversion problems vs non-thyroidal illness vs Hashimoto's), with nutrient-cofactor context (ferritin, selenium, zinc, iodine caution) and the interference checks that most often produce misleading thyroid results (biotin, levothyroxine timing, acute illness, pregnancy).
 
@@ -13,7 +13,7 @@ Full thyroid assessment with functional ranges alongside the lab's intervals: TS
 
 ## Install
 
-### Meelio (runs against the patient record — HIPAA compliant)
+### Ena (runs against the patient record)
 
 1. **Settings → Skills → New skill**
 2. Name: `Thyroid panel review` · Description: copy from [`SKILL.md`](SKILL.md) frontmatter
@@ -34,6 +34,6 @@ The pattern taxonomy (primary/subclinical/central hypothyroidism, non-thyroidal 
 
 ## Changelog
 
-- **1.1.0** — Always ends by saving the finished review as a note in Meelio, headed with the review's name and specimen date. The portable version ends with one complete report ready to paste into the chart.
+- **1.1.0** — Always ends by saving the finished review as a note in Ena, headed with the review's name and specimen date. The portable version ends with one complete report ready to paste into the chart.
 - **1.0.1** — Added patient-context adjustments (pediatric, sex, postpartum window, menopause overlap) and threshold provenance.
 - **1.0.0** — Initial version.

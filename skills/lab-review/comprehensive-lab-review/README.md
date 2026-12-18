@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Author** | Meelio Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
+| **Author** | Ena Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
 | **Category** | Lab review |
 | **Version** | 1.1.0 |
-| **Works in** | Meelio · Claude · ChatGPT |
+| **Works in** | Ena · Claude · ChatGPT |
 
 Reviews a new set of lab results against the patient's full record: trends against prior results, standard **and** functional ranges side by side, medication/supplement interference checks, systems-based pattern analysis, and a prioritized summary with red flags first. The default skill to run when any new bloodwork arrives.
 
@@ -13,12 +13,12 @@ Reviews a new set of lab results against the patient's full record: trends again
 
 ## Install
 
-### Meelio (runs against the patient record — HIPAA compliant)
+### Ena (runs against the patient record)
 
 1. **Settings → Skills → New skill**
 2. Name: `Comprehensive lab review` · Description: copy from [`SKILL.md`](SKILL.md) frontmatter
 3. Body: paste the full contents of [`meelio.md`](meelio.md)
-4. In a patient chat, type `/` and pick the skill. Meelio pulls the labs, history, and medications itself — nothing to paste.
+4. In a patient chat, type `/` and pick the skill. Ena pulls the labs, history, and medications itself — nothing to paste.
 
 ### Claude
 
@@ -34,6 +34,6 @@ Conventional flagging always uses the performing lab's reference interval. Guide
 
 ## Changelog
 
-- **1.1.0** — Always ends by saving the finished review as a note in Meelio, headed with the review's name and specimen date. The portable version ends with one complete report ready to paste into the chart.
+- **1.1.0** — Always ends by saving the finished review as a note in Ena, headed with the review's name and specimen date. The portable version ends with one complete report ready to paste into the chart.
 - **1.0.1** — Added patient-context adjustment step (sex, menopausal status, age, pregnancy, athletes) and provenance labeling of thresholds.
 - **1.0.0** — Initial version.

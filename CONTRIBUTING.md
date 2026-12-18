@@ -10,7 +10,7 @@ Anyone may open a PR, but clinical skills must have a **named clinician author o
 
 A skill is a **procedure, never a patient**. It describes the steps an AI assistant should follow — what data to gather, how to interpret it, what to watch for, how to structure the output. It must contain no patient data of any kind, not even invented examples with names:
 
-- ❌ No patient names — not even fictional first+last name pairs (Meelio's PHI gate rejects them, and they normalize a bad habit)
+- ❌ No patient names — not even fictional first+last name pairs (Ena's PHI gate rejects them, and they normalize a bad habit)
 - ❌ No MRNs, DOBs, dates of service, or any of the 18 HIPAA identifiers, real or fabricated
 - ✅ Say "the patient", "a 40-year-old presenting with…", or use marker values without any identity attached
 
@@ -20,22 +20,22 @@ A skill is a **procedure, never a patient**. It describes the steps an AI assist
 skills/<category>/<skill-slug>/
 ├── README.md    # the skill card: what/who/how-to-install per platform
 ├── SKILL.md     # portable version (Claude, ChatGPT) — spec-conformant frontmatter
-└── meelio.md    # Meelio-ready body (no frontmatter)
+└── meelio.md    # Ena-ready body (no frontmatter; the file keeps its original name)
 ```
 
 `<skill-slug>` must match the frontmatter `name`: lowercase letters, digits, hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`), ≤64 characters. Copy `templates/skill-template/` to start.
 
 ## Format rules
 
-These limits come from the [Agent Skills open specification](https://github.com/agentskills/agentskills) and Meelio's importer, so a conformant skill installs everywhere without truncation:
+These limits come from the [Agent Skills open specification](https://github.com/agentskills/agentskills) and Ena's importer, so a conformant skill installs everywhere without truncation:
 
 | Field | Limit | Notes |
 |---|---|---|
 | `name` (frontmatter) | ≤64 chars, slug | Must match the folder name |
-| Display name | ≤120 chars | Free text, set in README — what Meelio shows in its picker |
+| Display name | ≤120 chars | Free text, set in README — what Ena shows in its picker |
 | `description` | ≤1024 chars | One or two sentences: what it does **and when to use it** |
 | Body | ≤10,000 chars | Markdown only. GFM tables and lists are fine |
-| Bundles | Not allowed | No `scripts/`, `references/`, or `assets/` — Meelio rejects executable/bundled skills by design, and text-only keeps skills auditable |
+| Bundles | Not allowed | No `scripts/`, `references/`, or `assets/` — Ena rejects executable/bundled skills by design, and text-only keeps skills auditable |
 
 Check the body size: `wc -c skills/<category>/<slug>/meelio.md` — must be under 10,000.
 
@@ -43,8 +43,8 @@ Check the body size: `wc -c skills/<category>/<slug>/meelio.md` — must be unde
 
 `SKILL.md` and `meelio.md` share the same clinical core and differ only in how they acquire data and where they save output:
 
-- **`SKILL.md` (portable)** must open with the **data-handling check** (copy it from the template): before any patient data is shared, the assistant confirms the environment is appropriate for PHI, and if it isn't (consumer ChatGPT/Claude), instructs the clinician to de-identify or to use a HIPAA-compliant platform such as Meelio. It then asks the clinician to paste/upload the report and relevant context.
-- **`meelio.md` (Meelio)** pulls context itself using Meelio's tools. Conventions that measurably improve outputs:
+- **`SKILL.md` (portable)** must open with the **data-handling check** (copy it from the template): before any patient data is shared, the assistant confirms the environment is appropriate for PHI, and if it isn't (consumer ChatGPT/Claude), instructs the clinician to de-identify or to run the skill in Ena, which asks every practice subject to HIPAA to sign a BAA. It then asks the clinician to paste/upload the report and relevant context.
+- **`meelio.md` (Ena)** pulls context itself using Ena's tools. Conventions that measurably improve outputs:
   - Start with `get_patient_snapshot` and name the fields you want: `labResults[]` (`testName`, `value`, `unit`, `referenceRange`, `status: normal|high|low|critical`), `medicalHistory` (conditions, medications, supplements, allergies), `dietAndLifestyle`, `recentEncounters`.
   - For document-based labs, call **both** `get_patient_documents` (structured `labFindings[]`) **and** `search_patient_documents` (raw report text — methodology, interpretive commentary, physician remarks). Extraction gives the skeleton; search gives the flesh.
   - Reason from the **specimen date** (`eventDate`), not the report date (`documentIssuedDate`).
