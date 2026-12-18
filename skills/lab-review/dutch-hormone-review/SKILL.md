@@ -5,7 +5,7 @@ license: MIT
 metadata:
   authors:
     - Meelio Clinical Team
-  version: 1.0.1
+  version: 1.1.0
   category: lab-review
   specialty: functional-integrative-medicine
   source: https://github.com/meelio-ai/skills-library
@@ -65,5 +65,7 @@ Not exhaustive. Symptoms or findings suggesting hormone-driven pathology warrant
 5. **Red flags** — or an explicit "none identified against the checked list".
 6. **Considerations for the clinician** — confirmatory serum testing where relevant, retest timing (typically 3–4 months after intervention), lifestyle/HPA and methylation-support directions as options, never directives.
 7. **Patient-friendly summary** — only if requested.
+
+Deliver the review as one complete report in the order above, ready to paste into the patient's chart.
 
 End every review with: "Decision support only — for review by the treating clinician. Not medical advice."

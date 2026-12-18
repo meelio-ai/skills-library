@@ -5,7 +5,7 @@ license: MIT
 metadata:
   authors:
     - Meelio Clinical Team
-  version: 1.0.1
+  version: 1.1.0
   category: lab-review
   specialty: functional-integrative-medicine
   source: https://github.com/meelio-ai/skills-library
@@ -63,5 +63,7 @@ Not exhaustive. Calprotectin >173 µg/g (per lab cutoff) — and persistently 50
 5. **Correlations with history** — what fits, what doesn't.
 6. **Considerations for the clinician** — sequencing considerations, confirmatory/adjunct testing (e.g. SIBO breath test, OAT, celiac serology, GI referral), retest timing (typically 8–12 weeks after intervention). Options, never directives.
 7. **Patient-friendly summary** — only if requested.
+
+Deliver the review as one complete report in the order above, ready to paste into the patient's chart.
 
 End every review with: "Decision support only — for review by the treating clinician. Not medical advice."

@@ -49,7 +49,7 @@ Check the body size: `wc -c skills/<category>/<slug>/meelio.md` — must be unde
   - For document-based labs, call **both** `get_patient_documents` (structured `labFindings[]`) **and** `search_patient_documents` (raw report text — methodology, interpretive commentary, physician remarks). Extraction gives the skeleton; search gives the flesh.
   - Reason from the **specimen date** (`eventDate`), not the report date (`documentIssuedDate`).
   - Respect provenance (`source: ehr|transcription|document`) and skip anything marked `contradicted`. Never state "no history" when a truncation notice says history was cut off.
-  - Save the finished review with **`create_note`** (lab reviews, letters, handouts) — not `create_clinical_note` (SOAP/visit notes) or `create_care_plan`.
+  - **Always end by saving the result as a note**, without being asked: `create_artifact` with type `note`, or `create_note` with type `generic` where that's the tool available. Never `create_clinical_note` (SOAP/visit notes) or `create_care_plan`. A note takes no separate title, so the first line of its content is the heading: `# <Display Name> — <specimen date>`. Copy the **Save the review** section from the template unchanged except for the heading.
   - Never reference a patient id — the patient is locked to the chat session.
 
 ### Required content in every skill body
@@ -60,7 +60,8 @@ Check the body size: `wc -c skills/<category>/<slug>/meelio.md` — must be unde
 4. **Provenance-tagged thresholds.** Every numeric threshold must be traceable to one of three tiers, and phrased accordingly: (a) a clinical guideline or regulatory source (e.g. ADA, ATA, AHA/ACC, KDIGO) — may be stated plainly; (b) the performing lab's published cutoff — attribute it to the lab; (c) a functional-medicine practice convention — must be phrased as "commonly targeted…" / "practice varies", never as an established range. List your sources in the skill's README under **Evidence & sources**.
 5. **Context adjustment.** The interpretation procedure must adjust for who the patient is — sex, menopausal status, age, pregnancy, athletic status, and relevant medications — wherever those change what a value means (e.g. ferritin in a menstruating female vs an adult male; TSH in a 75-year-old; eGFR vs muscle mass). A skill that applies one target to everyone will be asked to revise.
 6. A **red flags / escalation** section: findings that warrant conventional workup or urgent referral regardless of the functional interpretation.
-7. An output format the assistant should follow.
+7. An output format the assistant should follow, using the template's section order and names.
+8. **A finished result.** `meelio.md` ends with the template's **Save the review** section, so every run leaves a note in the patient's record. `SKILL.md` ends by delivering one complete report, ready to paste into the chart.
 
 ## Clinical review bar
 
@@ -72,7 +73,7 @@ Check the body size: `wc -c skills/<category>/<slug>/meelio.md` — must be unde
 ## Submitting
 
 1. Fork, copy `templates/skill-template/` to `skills/<category>/<your-slug>/`, write the three files.
-2. Verify: slug matches, `wc -c` under limits, no names/identifiers anywhere, data-handling check present in `SKILL.md`, red-flags section present.
+2. Verify: slug matches, `wc -c` under limits, no names/identifiers anywhere, data-handling check present in `SKILL.md`, red-flags section present, **Save the review** section present at the end of `meelio.md`.
 3. Open a PR. Include in the description: your authorship credit line, your clinical background (one line), and what you tested the skill on (de-identified, of course).
 4. A maintainer plus one clinician reviewer approve before merge. You appear in the README index on merge.
 

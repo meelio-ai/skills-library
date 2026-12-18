@@ -40,6 +40,17 @@ Ask the clinician for:
 
 ## Output format
 
-<The structure of the finished review — e.g. snapshot paragraph, findings table (marker | value | lab range | functional target | flag), pattern analysis, correlations, red flags, considerations for the clinician, optional patient-friendly summary.>
+Use this order and these section names, so a practitioner sees the same shape from every skill. Drop a section only when it can't apply to this test.
+
+1. **Snapshot** — one paragraph: the overall pattern and the single most important finding.
+2. **Validity notes** — collection, timing, medication or supplement interference that limits the reading. Leave out if the test has none.
+3. **Findings table** — Marker | Value | Lab range | Functional lens | Flag | Trend or note (with specimen dates).
+4. **Pattern synthesis** — prose, patterns over single values.
+5. **Correlations with the chart** — what fits, what doesn't, with sources.
+6. **Red flags** — or an explicit "none identified against the checked list".
+7. **Considerations for the clinician** — further testing, retest timing, referral. Options, never directives.
+8. **Patient-friendly summary** — only if asked.
+
+Deliver the review as one complete report in the order above, ready to paste into the patient's chart.
 
 End every review with: "Decision support only — for review by the treating clinician. Not medical advice."

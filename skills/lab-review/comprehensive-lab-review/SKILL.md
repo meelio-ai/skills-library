@@ -5,7 +5,7 @@ license: MIT
 metadata:
   authors:
     - Meelio Clinical Team
-  version: 1.0.1
+  version: 1.1.0
   category: lab-review
   specialty: functional-integrative-medicine
   source: https://github.com/meelio-ai/skills-library
@@ -65,5 +65,7 @@ Not exhaustive. Any critical value per the performing lab; hemoglobin <10 g/dL o
 5. **Red flags** — or an explicit "none identified against the checked list".
 6. **Considerations for the clinician** — possible further testing, monitoring intervals, referral considerations. Framed as options, never directives.
 7. **Patient-friendly summary** — only if requested.
+
+Deliver the review as one complete report in the order above, ready to paste into the patient's chart.
 
 End every review with: "Decision support only — for review by the treating clinician. Not medical advice."

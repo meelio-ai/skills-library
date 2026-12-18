@@ -5,7 +5,7 @@ license: MIT
 metadata:
   authors:
     - Meelio Clinical Team
-  version: 1.0.1
+  version: 1.1.0
   category: lab-review
   specialty: functional-integrative-medicine
   source: https://github.com/meelio-ai/skills-library
@@ -55,5 +55,7 @@ Not exhaustive. High oxalic **with** elevated glyceric or glycolic (possible pri
 5. **Red flags** — or an explicit "none identified against the checked list".
 6. **Considerations for the clinician** — confirmatory testing (stool testing, serum B12/MMA, RBC nutrients), cofactor-support directions as options, retest timing (typically 3–6 months). Options, never directives.
 7. **Patient-friendly summary** — only if requested.
+
+Deliver the review as one complete report in the order above, ready to paste into the patient's chart.
 
 End every review with: "Decision support only — for review by the treating clinician. Not medical advice."

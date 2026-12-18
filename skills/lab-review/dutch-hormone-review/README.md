@@ -4,7 +4,7 @@
 |---|---|
 | **Author** | Meelio Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
 | **Category** | Lab review |
-| **Version** | 1.0.1 |
+| **Version** | 1.1.0 |
 | **Works in** | Meelio · Claude · ChatGPT |
 
 Interpretation of the DUTCH Complete / DUTCH Plus (Precision Analytical dried-urine hormone panel): cortisol production vs clearance vs free-cortisol rhythm (and CAR on the Plus), sex hormones with their phase I/II metabolite pathways (2-OH/4-OH/16-OH estrogens, methylation, 5α/5β androgen preference), progesterone adequacy, and the built-in organic acids. Applies the test's validity caveats (cycle phase, hormonal contraceptives, HRT delivery route, pregnancy) before interpreting anything.
@@ -34,5 +34,6 @@ Ranges are **Precision Analytical's published, population- and cycle-phase-speci
 
 ## Changelog
 
+- **1.1.0** — Always ends by saving the finished review as a note in Meelio, headed with the review's name and specimen date. The portable version ends with one complete report ready to paste into the chart.
 - **1.0.1** — Added reference-population verification to the validity gate and threshold provenance.
 - **1.0.0** — Initial version.
