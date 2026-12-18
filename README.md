@@ -12,11 +12,11 @@ A *skill* is a clinical procedure written down once — "how I review a GI-MAP",
 
 | Skill | Category | Author | Description |
 |---|---|---|---|
-| [Comprehensive Lab Review](skills/lab-review/comprehensive-lab-review/) | Lab review | Meelio Clinical Team | Review new lab results against the full patient record — trends, functional ranges, medication context, and a prioritized action list |
-| [GI-MAP Review](skills/lab-review/gi-map-review/) | Lab review | Meelio Clinical Team | Structured interpretation of the GI-MAP (qPCR stool analysis): pathogens, dysbiosis patterns, intestinal health markers, and red flags |
-| [DUTCH Hormone Review](skills/lab-review/dutch-hormone-review/) | Lab review | Meelio Clinical Team | DUTCH Complete/Plus interpretation: sex hormone metabolites, cortisol pattern, methylation, and phase-appropriate context |
-| [Thyroid Panel Review](skills/lab-review/thyroid-panel-review/) | Lab review | Meelio Clinical Team | Full thyroid assessment with functional ranges: conversion, autoimmunity, nutrient cofactors, and interference checks |
-| [Organic Acids (OAT) Review](skills/lab-review/oat-review/) | Lab review | Meelio Clinical Team | OAT interpretation: yeast/bacterial overgrowth markers, mitochondrial function, neurotransmitter metabolites, and nutrient status |
+| [Comprehensive Lab Review](skills/lab-review/comprehensive-lab-review/) | Lab review | Ena Clinical Team | Review new lab results against the full patient record — trends, functional ranges, medication context, and a prioritized action list |
+| [GI-MAP Review](skills/lab-review/gi-map-review/) | Lab review | Ena Clinical Team | Structured interpretation of the GI-MAP (qPCR stool analysis): pathogens, dysbiosis patterns, intestinal health markers, and red flags |
+| [DUTCH Hormone Review](skills/lab-review/dutch-hormone-review/) | Lab review | Ena Clinical Team | DUTCH Complete/Plus interpretation: sex hormone metabolites, cortisol pattern, methylation, and phase-appropriate context |
+| [Thyroid Panel Review](skills/lab-review/thyroid-panel-review/) | Lab review | Ena Clinical Team | Full thyroid assessment with functional ranges: conversion, autoimmunity, nutrient cofactors, and interference checks |
+| [Organic Acids (OAT) Review](skills/lab-review/oat-review/) | Lab review | Ena Clinical Team | OAT interpretation: yeast/bacterial overgrowth markers, mitochondrial function, neurotransmitter metabolites, and nutrient status |
 
 Want to contribute a skill and be credited as its author? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -30,21 +30,21 @@ Every skill folder contains:
 |---|---|---|
 | `README.md` | Humans | The skill card: what it does, who wrote it, how to install it on each platform |
 | `SKILL.md` | Claude / ChatGPT | Portable version with YAML frontmatter. Asks the clinician to supply the report and includes a **data-handling check** before any patient data is shared |
-| `meelio.md` | Meelio | Meelio-ready body (no frontmatter — Meelio doesn't parse it). Written against Meelio's patient-record tools so the assistant pulls labs, history, and medications itself |
+| `meelio.md` | Ena | Ena-ready body (no frontmatter — Ena doesn't parse it; the file keeps its original name). Written against Ena's patient-record tools so the assistant pulls labs, history, and medications itself |
 
-The two bodies share the same clinical core. The Meelio version is richer because Meelio's assistant has structured access to the chart; the portable version works anywhere but depends on what you paste in.
+The two bodies share the same clinical core. The Ena version is richer because Ena's assistant has structured access to the chart; the portable version works anywhere but depends on what you paste in.
 
 ## Using a skill
 
-### In Meelio (recommended for patient data)
+### In Ena (recommended for patient data)
 
-Meelio is HIPAA compliant, signs BAAs, and runs skills natively against the patient record — the assistant retrieves labs, history, and medications itself, so you never paste PHI anywhere.
+Ena asks every practice subject to HIPAA to sign a BAA, and runs skills natively against the patient record — the assistant retrieves labs, history, and medications itself, so you never paste PHI anywhere.
 
 1. Open **Settings → Skills → New skill**.
 2. Copy the skill's `name` and `description` from its README, and paste the full contents of `meelio.md` into the body.
 3. In any patient chat, type `/` and pick the skill (or use the Skills picker).
 
-Notes for Meelio: skills describe **steps, never patients** — Meelio checks every skill for patient information and flags anything that contains it. Bodies are capped at 10,000 characters; every skill in this library fits. A deeplink install flow ("Open in Meelio") is planned; each skill's metadata already carries what it needs.
+Notes for Ena: skills describe **steps, never patients** — Ena checks every skill for patient information and flags anything that contains it. Bodies are capped at 10,000 characters; every skill in this library fits. Each skill's page on [meetena.ai/skills](https://meetena.ai/skills) has a **Use in Ena** button that imports it in one step.
 
 ### In Claude
 
@@ -64,7 +64,7 @@ Where you run a skill determines what data you may lawfully use with it:
 
 | Platform | HIPAA status | What you may use |
 |---|---|---|
-| **Meelio** | HIPAA compliant; BAA available (privacy@meelio.ai). Encrypted, audit-logged, EHR-grade architecture | Real patient data — the skill runs against the chart |
+| **Ena** | Asks every practice subject to HIPAA to sign a BAA | Real patient data — the skill runs against the chart |
 | **Claude** (Free/Pro/Team) | **No BAA — not HIPAA compliant** | De-identified data only. Never paste PHI |
 | **Claude Enterprise / API** | BAA possible via Anthropic sales; requires your org to have one in place | PHI only if your organization has an executed BAA and your policies allow it |
 | **ChatGPT** (Free/Plus/Team) | **No BAA — not HIPAA compliant** | De-identified data only. Never paste PHI |

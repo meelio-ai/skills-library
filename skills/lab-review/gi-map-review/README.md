@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Author** | Meelio Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
+| **Author** | Ena Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
 | **Category** | Lab review |
-| **Version** | 1.0.1 |
-| **Works in** | Meelio · Claude · ChatGPT |
+| **Version** | 1.1.0 |
+| **Works in** | Ena · Claude · ChatGPT |
 
 Structured interpretation of the GI-MAP (Diagnostic Solutions Laboratory, qPCR stool analysis) in a fixed clinical order: pathogens → H. pylori and virulence factors → commensal/keystone flora → opportunists and overgrowth → fungi and parasites → intestinal health markers (elastase, sIgA, β-glucuronidase, calprotectin, zonulin). Reads cross-marker patterns, correlates with the patient's symptoms and history, and puts conventional red flags (calprotectin, occult blood, true pathogens) first.
 
@@ -13,7 +13,7 @@ Structured interpretation of the GI-MAP (Diagnostic Solutions Laboratory, qPCR s
 
 ## Install
 
-### Meelio (runs against the patient record — HIPAA compliant)
+### Ena (runs against the patient record)
 
 1. **Settings → Skills → New skill**
 2. Name: `GI-MAP review` · Description: copy from [`SKILL.md`](SKILL.md) frontmatter
@@ -34,5 +34,6 @@ Quantitative thresholds (e.g. H. pylori ~1e3, calprotectin 173 µg/g) are **Diag
 
 ## Changelog
 
+- **1.1.0** — Always ends by saving the finished review as a note in Ena, headed with the review's name and specimen date. The portable version ends with one complete report ready to paste into the chart.
 - **1.0.1** — Added patient-context adjustment step (age brackets, menopausal status/HRT for β-glucuronidase, immunocompromise) and threshold provenance.
 - **1.0.0** — Initial version.

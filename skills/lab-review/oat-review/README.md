@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Author** | Meelio Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
+| **Author** | Ena Clinical Team *(add yourself — see [CONTRIBUTING](../../../CONTRIBUTING.md))* |
 | **Category** | Lab review |
-| **Version** | 1.0.1 |
-| **Works in** | Meelio · Claude · ChatGPT |
+| **Version** | 1.1.0 |
+| **Works in** | Ena · Claude · ChatGPT |
 
 Interpretation of a urinary organic acids test (Mosaic/Great Plains-style OAT) by functional block: yeast/fungal and bacterial overgrowth markers (arabinose, HPHPA, 4-cresol), oxalates, mitochondrial/Krebs intermediates, neurotransmitter metabolites (HVA, VMA, 5-HIAA, quinolinic), methylation and B-vitamin markers, fatty-acid oxidation, and glutathione status — with the diet/supplement/collection caveats that make single OAT markers unreliable on their own.
 
@@ -13,7 +13,7 @@ Interpretation of a urinary organic acids test (Mosaic/Great Plains-style OAT) b
 
 ## Install
 
-### Meelio (runs against the patient record — HIPAA compliant)
+### Ena (runs against the patient record)
 
 1. **Settings → Skills → New skill**
 2. Name: `OAT review` · Description: copy from [`SKILL.md`](SKILL.md) frontmatter
@@ -34,5 +34,6 @@ Ranges are the **performing lab's age-bracketed, creatinine-corrected reference 
 
 ## Changelog
 
+- **1.1.0** — Always ends by saving the finished review as a note in Ena, headed with the review's name and specimen date. The portable version ends with one complete report ready to paste into the chart.
 - **1.0.1** — Added age-bracket/reference verification, pregnancy and athlete/ketogenic context, and evidence tiering.
 - **1.0.0** — Initial version.

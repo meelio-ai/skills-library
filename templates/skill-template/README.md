@@ -5,7 +5,7 @@
 | **Author** | <Name, credentials — e.g. Dr. Jane Doe, ND, IFMCP> |
 | **Category** | <e.g. Lab review> |
 | **Version** | 1.0.0 |
-| **Works in** | Meelio · Claude · ChatGPT |
+| **Works in** | Ena · Claude · ChatGPT |
 
 <Two or three sentences: what the skill does, what it takes as input, what it produces.>
 
@@ -13,7 +13,7 @@
 
 ## Install
 
-### Meelio (runs against the patient record — HIPAA compliant)
+### Ena (runs against the patient record)
 
 1. **Settings → Skills → New skill**
 2. Name: `<Display Name>` · Description: copy the frontmatter `description` from [`SKILL.md`](SKILL.md)
